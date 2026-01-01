@@ -1,14 +1,25 @@
 {
-  "extends": "./tsconfig.json",
   "compilerOptions": {
+    "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "target": "ES2022",
     "lib": ["ES2023"],
     "outDir": "./dist/server",
     "rootDir": "./server",
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
     "noEmit": false,
-    "jsx": "preserve"
+    "jsx": "preserve",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@server/*": ["./server/*"]
+    }
   },
   "include": ["server/**/*"],
   "exclude": ["node_modules", "dist", "src"]
